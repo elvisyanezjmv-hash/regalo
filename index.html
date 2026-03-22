@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Niña ❤️</title>
+    <style>
+        body {
+            margin: 0; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center;
+            background: linear-gradient(135deg, #fff9e6 0%, #f7e8a4 100%);
+            font-family: 'Georgia', serif; 
+            overflow-x: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Contenedor del reproductor de YouTube */
+        .reproductor-musica {
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            z-index: 20;
+            background: white;
+            padding: 10px;
+        }
+
+        .reproductor-musica iframe {
+            border-radius: 10px;
+            display: block;
+        }
+
+        .canvas { 
+            position: relative; 
+            width: 350px; 
+            height: 400px; 
+            display: flex; 
+            justify-content: center; 
+        }
+
+        /* PAPELES DEL RAMO (Estilo papel craft) */
+        .papel-trasero {
+            position: absolute;
+            bottom: 60px;
+            width: 260px;
+            height: 280px;
+            background: linear-gradient(135deg, #d4a373, #e6ccb2);
+            clip-path: polygon(0 0, 100% 0, 65% 100%, 35% 100%);
+            z-index: 2;
+            box-shadow: inset 0 20px 30px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        .papel-frente {
+            position: absolute;
+            bottom: 60px;
+            width: 280px;
+            height: 160px;
+            background: linear-gradient(to top, #cda277, #e6ccb2);
+            clip-path: polygon(10% 0, 90% 0, 60% 100%, 40% 100%);
+            z-index: 10;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* TALLOS QUE SOBRESALEN ABAJO */
+        .tallos-abajo {
+            position: absolute;
+            bottom: 0px;
+            width: 40px;
+            height: 80px;
+            background: repeating-linear-gradient(
+                90deg,
+                #2d5a27,
+                #2d5a27 4px,
+                #3a7033 4px,
+                #3a7033 8px
+            );
+            z-index: 1;
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* LAZO ROSADO ELEGANTE */
+        .lazo {
+            position: absolute;
+            bottom: 45px;
+            width: 60px;
+            height: 25px;
+            background: #ff4d6d;
+            border-radius: 15px;
+            z-index: 15;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        .lazo::before, .lazo::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 50px;
+            background: #ff4d6d;
+            top: 15px;
+            z-index: -1;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+        }
+        .lazo::before {
+            left: 5px;
+            transform: rotate(25deg);
+            border-radius: 0 0 10px 20px;
+        }
+        .lazo::after {
+            right: 5px;
+            transform: rotate(-25deg);
+            border-radius: 0 0 20px 10px;
+        }
+
+        /* GIRASOLES */
+        .girasol {
+            position: absolute; width: 100px; height: 100px;
+            opacity: 0; transform: scale(0); z-index: 5;
+        }
+
+        .petalo {
+            position: absolute; width: 25px; height: 60px;
+            background: radial-gradient(circle, #ffeb3b, #fbc02d);
+            border-radius: 50%; left: 37px; top: -10px;
+            transform-origin: bottom center; 
+            box-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .centro {
+            position: absolute; width: 45px; height: 45px;
+            background: radial-gradient(circle, #5d4037, #3e2723);
+            border-radius: 50%; top: 27px; left: 27px; z-index: 10;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* POSICIONES DE LOS GIRASOLES EN EL RAMO */
+        .g1 { top: 20px; left: 125px; animation: aparecer 1s 0.5s forwards; }
+        .g2 { top: 70px; left: 60px; animation: aparecer 1s 0.8s forwards; }
+        .g3 { top: 70px; left: 190px; animation: aparecer 1s 1.1s forwards; }
+        .g4 { top: 110px; left: 125px; animation: aparecer 1s 1.4s forwards; z-index: 6;}
+        .g5 { top: 120px; left: 70px; animation: aparecer 1s 1.7s forwards; z-index: 6;}
+        .g6 { top: 120px; left: 180px; animation: aparecer 1s 2.0s forwards; z-index: 6;}
+
+        .mensaje {
+            margin-top: 20px; text-align: center; color: #444;
+            font-size: 1.15rem; font-style: italic; font-weight: bold;
+            max-width: 85%; line-height: 1.6; padding: 20px;
+            background: rgba(255, 255, 255, 0.9); border-radius: 20px; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            opacity: 0; animation: aparecer 2s 2.5s forwards;
+            position: relative;
+            z-index: 20;
+        }
+
+        @keyframes aparecer { to { opacity: 1; transform: scale(1); } }
+
+        .corazon { position: absolute; color: #ff4d6d; opacity: 0.4; animation: flotar 4s infinite linear; z-index: 0; }
+        @keyframes flotar { from { transform: translateY(100vh) scale(0.5); } to { transform: translateY(-10vh) scale(1.2); } }
+    </style>
+</head>
+<body>
+
+    <div class="reproductor-musica">
+        <iframe width="280" height="100" src="https://www.youtube.com/embed/oVZg-WwgivI?controls=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+
+    <div class="canvas">
+        <div class="papel-trasero"></div>
+        <div class="papel-frente"></div>
+        <div class="tallos-abajo"></div>
+        <div class="lazo"></div>
+
+        <div class="girasol g1"><div class="centro"></div><script>for(let i=0;i<10;i++)document.write(`<div class="petalo" style="transform:rotate(${i*36}deg)"></div>`)</script></div>
+        <div class="girasol g2"><div class="centro"></div><script>for(let i=0;i<10;i++)document.write(`<div class="petalo" style="transform:rotate(${i*36}deg)"></div>`)</script></div>
+        <div class="girasol g3"><div class="centro"></div><script>for(let i=0;i<10;i++)document.write(`<div class="petalo" style="transform:rotate(${i*36}deg)"></div>`)</script></div>
+        <div class="girasol g4"><div class="centro"></div><script>for(let i=0;i<10;i++)document.write(`<div class="petalo" style="transform:rotate(${i*36}deg)"></div>`)</script></div>
+        <div class="girasol g5"><div class="centro"></div><script>for(let i=0;i<10;i++)document.write(`<div class="petalo" style="transform:rotate(${i*36}deg)"></div>`)</script></div>
+        <div class="girasol g6"><div class="centro"></div><script>for(let i=0;i<10;i++)document.write(`<div class="petalo" style="transform:rotate(${i*36}deg)"></div>`)</script></div>
+    </div>
+
+    <div class="mensaje">
+        que el tiempo, distancia o enojos no me hagan dejarte o ignorarte<br>
+        te iba a comprar unas pero ayer con lo de tus amigas me desmotive ❤️
+    </div>
+
+    <script>
+        // Corazones flotantes de fondo para ambientar
+        setInterval(() => {
+            const c = document.createElement('div');
+            c.className = 'corazon'; c.innerHTML = '💛'; // Corazones amarillos que pegan con los girasoles
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            c.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }, 400);
+    </script>
+</body>
+</html>
